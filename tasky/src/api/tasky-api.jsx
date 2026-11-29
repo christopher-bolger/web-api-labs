@@ -1,15 +1,13 @@
-const host = import.meta.env.VITE_API_URL;
-
 export const getTasks = async () => {
     const  res = await fetch(
-        `${host}/api/tasks`
+        `/api/tasks`
     )
         return res.json();
 };
 
 export const addTask = async(data) => {
     const res = await fetch(
-        `${host}/api/tasks`,
+        `/api/tasks`,
         {
             method: 'POST',
             headers: {
@@ -23,7 +21,7 @@ export const addTask = async(data) => {
 
 export const deleteTask = async (id) => {
     const res =  fetch(
-        `${host}/api/tasks/${id}`,
+        `/api/tasks/${id}`,
         {
             method: 'DELETE'
         }
@@ -33,7 +31,7 @@ export const deleteTask = async (id) => {
 
 export const updateTask = async (data) => {
     const res = await fetch(
-        `${host}/api/tasks/${data._id}`,
+        `/api/tasks/${data._id}`,
         {
             method: 'PUT',
             headers: {
