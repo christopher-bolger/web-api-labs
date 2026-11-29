@@ -1,4 +1,4 @@
-const host = meta.env.import.VITE_API_URL;
+const host = meta.meta.env.VITE_API_URL;
 
 export const getTasks = async () => {
     const  res = await fetch(
