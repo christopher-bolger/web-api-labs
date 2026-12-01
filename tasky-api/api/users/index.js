@@ -4,6 +4,7 @@ import asyncHandler from 'express-async-handler';
 import jwt from 'jsonwebtoken';
 
 const router = express.Router(); 
+const passwordPattern = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
 
 // Get all users
 router.get('/', async (req, res) => {
@@ -31,8 +32,13 @@ router.post('/', asyncHandler(async (req, res) => {
 
 async function registerUser(req, res) {
     // Add input validation logic here
-    await User.create(req.body);
-    res.status(201).json({ success: true, msg: 'User successfully created.' });
+    console.log(req);
+    if(passwordPattern.test(req.body.password)){
+        await User.create(req.body);
+        res.status(201).json({ success: true, msg: 'User successfully created.' });
+    }else{
+        res.status(200).json({success: true, msg: 'Password is not strong enough!'})
+    }
 }
 
 async function authenticateUser(req, res) {
