@@ -5,11 +5,14 @@ import SignupPage from "./pages/signupPage";
 import TasksPage from "./pages/tasksPage";
 import StartPage from "./pages/startPage";
 import ProfilePage from "./pages/profilePage";
+import ProtectedRoutes from './protectedRoutes';
+import AuthContextProvider from "./contexts/authContext";
 import './App.css';
 
 const App = () => {
   return (
     <BrowserRouter>
+     <AuthContextProvider>
         {/* App Header */}
           <Container component="main">
             <Typography
@@ -29,16 +32,20 @@ const App = () => {
               Tasky
             </Typography>
           </Container>
+          
         {/* End App Header */}
 
         <Routes>
           <Route path="/" element={< StartPage />} />
           <Route path="/login" element={< LoginPage />} />
           <Route path="/signup" element={< SignupPage />} />
-          <Route path="/tasks" element={< TasksPage />} />
           <Route path="/profile" element={< ProfilePage />} />
+          <Route element={<ProtectedRoutes />}>
+            <Route path="/tasks" element={< TasksPage />} />
+          </Route>
           <Route path="*" element={<Navigate to="/" />} />
         </Routes>
+      </AuthContextProvider>
     </BrowserRouter>
   );
 };
